@@ -182,9 +182,12 @@ ni dans Git.
 
 ## Répartition du travail
 
-Pour le TP6 packaging, le tableau « Répartition du travail (TP1 à TP6) » du
-README attribue à Naaim Manal la création du paquet et la configuration de la
-roue, et à Abdelali Rania la rédaction de `docs/semaine6.md` et les tests du
-paquet. Le README ne précise pas qui a réalisé les tâches Docker de ce rapport;
-cette partie doit être confirmée par le binôme plutôt que déduite de l'historique
-Git.
+- **Naaim Manal :** préparation du projet et configuration de `MODEL_PATH`
+  (T1–T2), création des Dockerfiles v1 et v2, mise en place du
+  `.dockerignore`, mesures du contexte et du cache, lancement manuel du
+  conteneur et construction multi-étapes (T3–T7).
+- **Abdelali Rania :** configuration de Docker Compose pour l'API, l'interface
+  et MLflow, externalisation des paramètres, exécution du test de réception
+  et des tests de conformité (T8–T12).
+- **Ensemble :** vérification des résultats, réponses aux questions,
+  documentation des difficultés, versionnement et validation finale (T13–T14).
