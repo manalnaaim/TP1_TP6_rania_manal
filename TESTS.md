@@ -97,7 +97,8 @@ pytest -q
 Les **38 tests** (23 + 12 + 3) correspondent au total historique du kit TP1,
 pas au nombre actuel de contrôles ciblés ni à la suite complète. Lors de la
 dernière vérification de ce dépôt (4 décembre 2026), `pytest -q` a donné
-**134 passed, 6 skipped, 3 xfailed**.
+**134 passed, 3 xfailed**. La découverte est limitée au dossier `tests/` afin
+de ne pas collecter les tests des anciens kits locaux ignorés par Git.
 Le résultat peut changer si de nouveaux tests sont ajoutés.
 
 Pour reproduire localement les principaux contrôles de la CI :
@@ -148,7 +149,7 @@ lancent avec `pytest -q tests/test_api.py tests/test_tp6_conformite.py`
 **Résultats vérifiés le 4 décembre 2026 sur ce poste :** Docker Engine répond
 `linux`; `docker compose config --quiet` est valide; le test de réception a
 réussi **9/9** sur les ports 18080 et 18501. La suite complète a donné
-**134 passed, 6 skipped, 3 xfailed**. Ruff et mypy passent également.
+**134 passed, 3 xfailed**. Ruff et mypy passent également.
 
 Les mesures v2/v3 du cache sont faites : après un changement de code,
 `pip install` reste `CACHED`; un changement de `requirements-api.txt` le
@@ -165,11 +166,11 @@ détaillé et les résultats sont dans `docs/RAPPORT_TP6.md`.
 ## Étape 6. Refaire le test de l'enseignant
 
 La note se joue sur un clone frais : reproduisez-le dans un autre dossier.
-Le dépôt du binôme est `manalnaaim/TP1_TP2_rania_manal`.
+Le dépôt du binôme est `manalnaaim/TP1_TP6_rania_manal`.
 
 ```bash
 cd /tmp
-git clone https://github.com/manalnaaim/TP1_TP2_rania_manal.git verif
+git clone https://github.com/manalnaaim/TP1_TP6_rania_manal.git verif
 cd verif
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
@@ -187,7 +188,7 @@ Sous Windows PowerShell, utilisez plutôt :
 
 ```powershell
 $verify = Join-Path $env:TEMP "sentiment-app-verif"
-git clone https://github.com/manalnaaim/TP1_TP2_rania_manal.git $verify
+git clone https://github.com/manalnaaim/TP1_TP6_rania_manal.git $verify
 Set-Location $verify
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -219,4 +220,4 @@ python -m venv .venv
 | Kit TP1 initial, pas de dépôt Git, fiches vides (référence historique) | 1 erreur, 3 avertissements | 3 failed, 31 passed, 4 skipped |
 | TP1 initialisé, un seul auteur, fiches vides (référence historique) | 0 erreur, 4 avertissements | 4 failed, 34 passed |
 | Fin du TP1 : fiches remplies, deux auteurs | 0 erreur, 0 avertissement (Python 3.11) | 38 tests du kit TP1 passés |
-| Suite actuelle vérifiée le 4 décembre 2026 | 0 erreur, 1 avertissement de version Python | 134 passed, 6 skipped, 3 xfailed |
+| Suite actuelle vérifiée le 4 décembre 2026 | 0 erreur, 1 avertissement de version Python | 134 passed, 3 xfailed |
