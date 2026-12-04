@@ -1,0 +1,40 @@
+# Version control and local environments
+.git
+.dvc
+.github
+.venv
+venv
+
+# Python caches and test artifacts
+__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.hypothesis
+.coverage
+htmlcov
+
+# Local configuration and secrets
+.env
+
+# The model is mounted read-only at runtime; data and tests are not needed
+models/
+data/
+tests/
+
+# Training, build and language-specific output
+notebooks/
+java/
+build/
+dist/
+*.egg-info/
+
+# Documentation and deployment history
+*.md
+docs/
+etapes/
+
+# Build configuration is supplied separately to Docker
+docker-compose*.yml
+Dockerfile*

@@ -32,6 +32,15 @@ def test_three_fiches_exist(cadrage_dir: Path):
     assert len(fiches(cadrage_dir)) >= 3, "trois fiches cas*.md attendues dans docs/cadrage/"
 
 
+def test_fiches_ne_contiennent_pas_de_marqueurs_de_conflit(cadrage_dir: Path):
+    markers = ("<<<<<<<", "=======", ">>>>>>>")
+    for fiche in fiches(cadrage_dir):
+        text = fiche.read_text(encoding="utf-8")
+        assert not any(marker in text for marker in markers), (
+            f"{fiche.name} contient des marqueurs de conflit Git"
+        )
+
+
 @pytest.mark.parametrize("title", REQUIRED_SECTIONS)
 def test_sections_present_in_every_fiche(cadrage_dir: Path, title):
     for fiche in fiches(cadrage_dir):

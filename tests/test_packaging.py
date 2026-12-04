@@ -38,13 +38,24 @@ def test_l_api_ne_bricole_plus_le_chemin_de_python():
 
 
 def test_le_modele_se_place_ou_l_on_veut(monkeypatch, tmp_path):
-    """Le modèle n'est pas dans le paquet : SENTIMENT_MODELE indique où il est."""
+    """Le modèle peut être configuré avec le chemin historique."""
     from sentiment_app import predict
 
+    monkeypatch.delenv("MODEL_PATH", raising=False)
     monkeypatch.setenv("SENTIMENT_MODELE", str(tmp_path / "ailleurs.joblib"))
     assert predict.chemin_modele() == tmp_path / "ailleurs.joblib"
     monkeypatch.delenv("SENTIMENT_MODELE")
     assert predict.chemin_modele() == MODELE
+
+
+def test_model_path_est_prioritaire(monkeypatch, tmp_path):
+    """MODEL_PATH permet de configurer le modèle dans un conteneur."""
+    from sentiment_app import predict
+
+    chemin_conteneur = tmp_path / "conteneur.joblib"
+    monkeypatch.setenv("MODEL_PATH", str(chemin_conteneur))
+    monkeypatch.setenv("SENTIMENT_MODELE", str(tmp_path / "ancien-chemin.joblib"))
+    assert predict.chemin_modele() == chemin_conteneur
 
 
 def test_commande_version(capsys):

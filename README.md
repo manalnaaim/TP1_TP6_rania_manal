@@ -21,6 +21,24 @@ pytest -q                        # Mêmes vérifications sous forme de tests
 
 La démarche complète de test, étape par étape, est dans `TESTS.md`.
 
+## Lancer avec Docker Compose (TP6)
+
+Le modèle reste hors des images et est monté en lecture seule depuis `models/`.
+Le dépôt utilise `models/sentiment.joblib`; le conteneur le reçoit via `MODEL_PATH`.
+`SENTIMENT_MODELE` reste accepté pour les usages historiques hors Docker.
+Les images API et interface installent respectivement `requirements-api.txt` et
+`requirements-ui.txt`, afin de ne pas embarquer les dépendances des autres TP.
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env } # conserver un .env existant
+docker compose config --quiet
+docker compose up -d --build --wait
+```
+
+L'API est disponible sur `http://localhost:8000` et l'interface sur
+`http://localhost:8501`. Pour démarrer MLflow en option :
+`docker compose --profile tracking up -d mlflow`. Arrêt : `docker compose down`.
+
 ## Structure
 
 ```text
@@ -31,8 +49,14 @@ sentiment-app/
 ├── pyproject.toml            # Configuration de ruff, mypy et coverage
 ├── pytest.ini                # Configuration de pytest
 ├── .gitignore                # Fichiers exclus de Git
+├── .dockerignore             # Fichiers exclus du contexte Docker
 ├── .pre-commit-config.yaml   # Crochet de pré-commit
 ├── CHANGELOG.md              # Journal des versions (TP6)
+├── Dockerfile                # Image API en deux étapes
+├── docker-compose.yml        # API, interface et profil MLflow
+├── requirements-api.txt      # Dépendances d'exécution de l'API
+├── requirements-ui.txt       # Dépendances d'exécution de l'interface
+├── etapes/                   # Dockerfiles intermédiaires v1 et v2
 │
 ├── sentiment_app/            # Paquet installable (TP6)
 │   ├── __init__.py           # Version 0.6.0
@@ -48,6 +72,7 @@ sentiment-app/
 │
 ├── ui/                       # Interface Streamlit (TP5)
 │   ├── __init__.py
+│   ├── Dockerfile            # Image Streamlit
 │   ├── app.py                # Page web (un avis / fichier d'avis)
 │   └── client.py             # Client HTTP qui appelle l'API
 │
@@ -70,7 +95,8 @@ sentiment-app/
 │   ├── test_jeu_or.py        # Tests du jeu d'or (TP4)
 │   ├── test_client.py        # Tests du client HTTP (TP5)
 │   ├── test_interface.py     # Tests de la page Streamlit (TP5)
-│   └── test_packaging.py     # Tests du paquet (TP6)
+│   ├── test_packaging.py     # Tests du paquet (TP6)
+│   └── test_tp6_conformite.py # Tests Docker/Compose (TP6)
 │
 ├── data/                     # Jeux de données
 │   ├── .gitkeep
@@ -87,6 +113,7 @@ sentiment-app/
 ├── scripts/                  # Utilitaires
 │   ├── check_setup.py        # Diagnostic de l'environnement
 │   ├── new_cadrage.py        # Crée une nouvelle fiche de cadrage
+│   ├── smoke_test.py         # Test de réception Docker/Compose (TP6)
 │   ├── setup.ps1             # Installation sous Windows
 │   └── setup.sh              # Installation sous Linux/macOS
 │
@@ -102,7 +129,8 @@ sentiment-app/
     ├── semaine3.md            # Compte rendu TP3
     ├── semaine4.md            # Compte rendu TP4
     ├── semaine5.md            # Compte rendu TP5
-    └── semaine6.md            # Compte rendu TP6
+    ├── semaine6.md           # Compte rendu TP6 packaging
+    └── RAPPORT_TP6.md        # Rapport TP6 Docker/Compose
 ```
 
 ## Membres du binôme

@@ -6,10 +6,20 @@ predict() de sentiment_app, qui charge models/sentiment.joblib une seule fois.
 from typing import TypedDict
 
 from api.schemas import Label
-from sentiment_app.predict import charger_modele
+from sentiment_app.predict import charger_modele, chemin_modele
 from sentiment_app.predict import predict as _predict
 
+MODEL_PATH = chemin_modele()
+
+__all__ = ["MODEL_PATH", "Resultat", "SentimentClassifier", "load_model"]
+
 SEUIL_ABSTENTION = 0.60
+ETIQUETTES_MODELE: dict[str, Label] = {
+    "pos": "POSITIVE",
+    "positive": "POSITIVE",
+    "neg": "NEGATIVE",
+    "negative": "NEGATIVE",
+}
 
 
 class Resultat(TypedDict):
@@ -23,25 +33,23 @@ class SentimentClassifier:
     model_name = "tfidf-logreg (TP2, models/sentiment.joblib)"
 
     def __init__(self) -> None:
-        charger_modele()
-        
-        import sentiment_app.predict as predict_module  # pragma: no cover
-        if hasattr(predict_module, "MODELE") and hasattr(predict_module.MODELE, "classes_"):  # pragma: no cover
-            classes_attendues = {"pos", "neg"}  # pragma: no cover
-            classes_modele = set(predict_module.MODELE.classes_)  # pragma: no cover
-            if not classes_modele.issubset(classes_attendues):  # pragma: no cover
-                raise ValueError(f"Le modèle contient des classes inattendues : {classes_modele}")  # pragma: no cover
+        modele = charger_modele()
+        classes = getattr(modele, "classes_", None)
+        if classes is None:
+            raise ValueError("Le modèle chargé ne définit pas ses classes.")
+        classes_modele = {str(classe).lower() for classe in classes}
+        classes_inattendues = classes_modele - ETIQUETTES_MODELE.keys()
+        if not classes_modele or classes_inattendues:
+            raise ValueError(f"Le modèle contient des classes inattendues : {classes_inattendues}")
 
     def predict(self, text: str) -> Resultat:
         r = _predict(text)
         label_brut = r["label"].lower()
-        if label_brut in ("pos", "positive"):
-            label: Label = "POSITIVE"
-        elif label_brut in ("neg", "negative"):
-            label = "NEGATIVE"
-        else:
-            label = "INDETERMINE"
-            
+        try:
+            label = ETIQUETTES_MODELE[label_brut]
+        except KeyError as erreur:
+            raise ValueError(f"Le modèle a renvoyé une classe inattendue : {label_brut}") from erreur
+
         score = r["score"]
         if score < SEUIL_ABSTENTION:
             label = "INDETERMINE"

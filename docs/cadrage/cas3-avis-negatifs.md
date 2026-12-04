@@ -38,8 +38,4 @@ Un avis négatif mal classé peut retarder la prise en charge d'un client mécon
 Les avis peuvent contenir des données personnelles (nom, commande) : ils doivent être anonymisés avant entraînement. Un biais est possible si le modèle apprend à classer selon le vocabulaire d'un type de client, d'où la nécessité d'un jeu d'annotation varié et d'une évaluation par catégorie.
 
 ## Approche écartée et pourquoi (facultatif)
-<<<<<<< HEAD
 Les règles métier (listes de mots négatifs) ont été écartées : elles ne capturent ni la négation ni le sarcasme et demandent une maintenance constante. Le RAG ne s'applique pas, car il n'y a pas de document de référence à citer pour classer un avis.
-=======
-Les règles métier (listes de mots négatifs) ont été écartées : elles ne capturent ni la négation ni le sarcasme et demandent une maintenance constante. Le RAG ne s'applique pas, car il n'y a pas de document de référence à citer pour classer un avis.
->>>>>>> 04fdeb0c48fadf5e8eb8fa315157ae9fdc15426c

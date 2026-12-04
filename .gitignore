@@ -56,3 +56,8 @@ ressources*/
 dist/
 build/
 *.egg-info/
+
+# TP Spring Boot
+java/avis-service/target/
+
+paquet-tp-spring/
