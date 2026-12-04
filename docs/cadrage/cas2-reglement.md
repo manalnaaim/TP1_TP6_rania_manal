@@ -40,9 +40,4 @@ Le règlement intérieur est public, donc le risque de fuite de données est fai
 
 
 ## Approche écartée et pourquoi (facultatif)
-<<<<<<< HEAD
 Le modèle génératif seul a été écarté : sans document source, il peut inventer des règles, ce qui est inacceptable pour un règlement officiel. Les règles métier ne conviennent pas non plus, car les questions sont ouvertes et le vocabulaire varie.
-
-=======
-Le modèle génératif seul a été écarté : sans document source, il peut inventer des règles, ce qui est inacceptable pour un règlement officiel. Les règles métier ne conviennent pas non plus, car les questions sont ouvertes et le vocabulaire varie.
->>>>>>> 04fdeb0c48fadf5e8eb8fa315157ae9fdc15426c

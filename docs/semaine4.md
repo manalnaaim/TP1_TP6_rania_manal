@@ -2,33 +2,71 @@
 
 ## 1. Couverture
 
-- Avant (étape A) : on avait **89 %** de couverture. Il manquait 6 lignes dans `api/main.py` et `api/model.py`. C'étaient les lignes des pannes (le 500, le 503) et la vérification des classes du modèle.
-- Après (étape D) : on est monté à **97,75 %**. On n'a pas eu besoin d'exclure de lignes avec des `# pragma`, les tests d'intégration qu'on a écrits ont réussi à couvrir les pannes.
+Pour reconstruire le point de départ T21, le commit de fin TP3 `f58ca9e` a été
+placé dans un worktree temporaire, puis le kit TP4 et le modèle de démonstration
+ont été préparés. Les fichiers de configuration pytest et Git ont été repris
+de l'état de travail actuel pour éviter les marqueurs de conflit historiques
+et l'analyse des copies de kits. Le dépôt de travail n'a pas été modifié. Sur
+Python 3.12.9, `pytest --cov=api --cov-report=term-missing` a mesuré **91 %**
+(69 instructions, 6 manquantes). Les lignes non couvertes de `api/main.py`
+étaient :
 
-**Note sur l'exclusion de lignes :** Dans `api/model.py`, les lignes de vérification des classes du modèle (lignes 30 à 33 et 43) sont exclues de la mesure avec `# pragma: no cover`. C'est une sécurité qui ne peut pas être testée sans modifier le modèle réel (le vrai modèle a toujours les bonnes classes), et le professeur autorise cette exclusion si elle est justifiée. Sur GitHub, sans cette exclusion, la couverture tombait à 94,51 % (à cause de la version de Python), d'où cette décision.
+- ligne 49 : réponse 503 quand le classifieur n'est pas chargé ;
+- lignes 77–79 : traitement des pannes de prédiction et choix entre 422 et 500 ;
+- lignes 85–87 : lancement direct du serveur par le bloc `__main__`, qui ne
+  s'exécute pas sous pytest.
+
+Le test T21 a donné **1 failed, 51 passed, 7 skipped** : l'échec attendu est
+`test_jeu_or_complet`, car le jeu d'or fourni est vide à cette étape. Le nombre
+de tests ignorés dépend de l'environnement; le guide de marche à suivre donne
+un résultat de référence différent.
+
+Après les tests et corrections, le contrôle du 4 décembre 2026
+`pytest -q --cov=api --cov-report=term-missing --cov-fail-under=95` a donné
+**100 %** : 137 instructions mesurées, aucune ligne manquante dans `api/`,
+dont les modules `main`, `model`, `schemas`, `securite` et `v1`. Aucune ligne
+n'est exclue avec `pragma: no cover`.
 
 ## 2. Défauts trouvés
 
-| Symptôme | Test qui l'a révélé | Correction |
+| Symptôme | Test qui le révèle | Correction |
 | --- | --- | --- |
-| Quand on envoyait un texte avec juste des espaces, l'erreur 422 n'avait pas le même format que les autres. | `test_frontieres_du_contrat[texte-espaces]` | On a ajouté un `field_validator` dans `api/schemas.py` pour refuser le texte vide après `strip()`. |
-| Quand le modèle plantait, l'API renvoyait une erreur 422 au lieu d'une 500. | `test_panne_du_modele_valueerror` | On a supprimé le `except ValueError` dans `api/main.py` pour que toutes les erreurs du modèle soient des 500. |
-| Le modèle renvoyait `pos` / `neg` au lieu de `POSITIVE` / `NEGATIVE`. | `test_correspondance_explicite` | On a remplacé `.upper()` par une correspondance explicite dans `api/model.py`. |
+| Un texte composé d'espaces n'avait pas le même format de refus que les autres textes invalides. | `test_frontieres_du_contrat[texte-espaces]` | Le validateur Pydantic refuse le texte vide après `strip()`. |
+| Une `ValueError` levée par le modèle était convertie en 422 au lieu d'une panne serveur. | `test_panne_du_modele_valueerror` | Les exceptions du modèle donnent 500; leur détail interne n'est pas renvoyé au client. |
+| La vérification des classes inspectait le chemin du modèle, pas le modèle chargé, et ne s'exécutait donc pas. | `test_classes_modele_inattendues_refusent_le_demarrage` et `test_modele_sans_classes_refuse_le_demarrage` | Le modèle chargé est vérifié au démarrage; les classes hors correspondance font échouer le démarrage. |
+| Une sortie du modèle avec une classe inconnue pouvait devenir une abstention silencieuse. | `test_prediction_avec_classe_inconnue_est_signalee` | La correspondance explicite signale cette sortie par `ValueError`. |
 
 ## 3. Seuil d'abstention
 
-- Ce qu'on a vu avec `python src/courbe_seuil.py` :
-  - Seuil 0,50 : 58 avis (100%), exactitude 0,879, 7 erreurs, 0 vers un humain.
-  - Seuil 0,60 : 42 avis (72%), exactitude 0,952, 2 erreurs, 16 vers un humain.
-  - Seuil 0,70 : 37 avis (64%), exactitude 1,000, 0 erreur, 21 vers un humain.
-- **Seuil choisi : 0,60**. On a préféré ce seuil parce qu'on passe de 7 erreurs à 2, et on n'envoie "que" 16 avis à un humain sur 58. C'est un bon équilibre : le modèle ne dit pas de bêtises, mais on ne fait pas tout relire par un humain.
+Mesures de `python src/courbe_seuil.py` sur les 58 avis de démonstration :
+
+| Seuil | Avis traités automatiquement | Exactitude sur ces avis | Erreurs | Avis envoyés à un humain |
+| --- | ---: | ---: | ---: | ---: |
+| 0,50 | 58 (100 %) | 0,879 | 7 | 0 |
+| 0,60 | 42 (72 %) | 0,952 | 2 | 16 |
+| 0,70 | 37 (64 %) | 1,000 | 0 | 21 |
+
+Nous retenons 0,60 : par rapport à 0,50, cela réduit les erreurs de 7 à 2
+et envoie 16 avis sur 58 à une personne pour vérification.
 
 ## 4. Jeu d'or
 
-- Le bilan (`python src/bilan_jeu_or.py`) donne **17 justes** et **3 erreurs franches** (qu'on a déclarées). Il n'y a pas eu d'abstention sur ces avis.
-- Ce qu'on en déduit : le modèle est bon sur les avis faciles, mais il se trompe sur les négations ("pas mauvais", "pas le meilleur") et l'ironie ("j'adore attendre 3 semaines"). Comme c'est un TF-IDF, il compte juste les mots et ne comprend pas le sens de la phrase.
+La dernière exécution de `python src/bilan_jeu_or.py` sur 20 avis donne **8
+justes, 9 abstentions et 3 erreurs franches déclarées**. Les trois erreurs
+restent dans le jeu avec une raison dans `erreur_connue`; elles ne sont pas
+masquées en retirant les avis. Les abstentions sont comptées séparément des
+prédictions correctes.
 
 ## 5. Outils statiques
 
-- Au début, ruff a râlé **8 fois** (imports mal triés, `zip` sans `strict`) et mypy a donné **2 erreurs** (il ne trouvait pas `joblib` et `predict`).
-- Ruff et mypy n'ont trouvé **aucun** des défauts de la partie 2. Ils vérifient juste que le code est bien écrit, mais ils ne peuvent pas voir qu'un texte avec des espaces passe le schéma par exemple. C'est pour ça que les tests sont indispensables.
+À la vérification du 4 décembre 2026, `ruff check .` répond **All checks
+passed!** et `mypy api` répond **Success: no issues found in 6 source files**.
+Sur le rejeu isolé du point de départ T21, Ruff a signalé **11 violations** et
+`mypy api` **aucune** (`Success: no issues found in 4 source files`). Aucun des
+quatre défauts fonctionnels du tableau n'a été identifié par ces outils :
+Ruff signalait notamment la chaîne d'exceptions, mais pas le mauvais code HTTP
+renvoyé par le modèle. Les tests fonctionnels restent nécessaires pour
+détecter les défauts de contrat et de comportement. Le hook pre-commit a été
+installé dans le dépôt local; un commit d'essai contenant un import inutilisé
+a été refusé par Ruff dans un dépôt temporaire, sans créer de commit dans ce
+dépôt.

@@ -41,9 +41,4 @@ Les ordonnances contiennent des données de santé personnelles : elles ne doive
 
 
 ## Approche écartée et pourquoi (facultatif)
-<<<<<<< HEAD
 Le machine learning a été écarté : il faudrait des milliers d'ordonnances étiquetées « incomplète / complète », coûteuses à obtenir, alors que la règle métier est déjà fiable, vérifiable et gratuite à l'usage.
-
-=======
-Le machine learning a été écarté : il faudrait des milliers d'ordonnances étiquetées « incomplète / complète », coûteuses à obtenir, alors que la règle métier est déjà fiable, vérifiable et gratuite à l'usage.
->>>>>>> 04fdeb0c48fadf5e8eb8fa315157ae9fdc15426c
