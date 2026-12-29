@@ -13,7 +13,7 @@ MODEL_PATH = chemin_modele()
 
 __all__ = ["MODEL_PATH", "Resultat", "SentimentClassifier", "load_model"]
 
-SEUIL_ABSTENTION = 0.60
+SEUIL_ABSTENTION = 0.70
 ETIQUETTES_MODELE: dict[str, Label] = {
     "pos": "POSITIVE",
     "positive": "POSITIVE",

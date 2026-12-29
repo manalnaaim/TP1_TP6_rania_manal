@@ -46,16 +46,16 @@ Mesures de `python src/courbe_seuil.py` sur les 58 avis de démonstration :
 | 0,60 | 42 (72 %) | 0,952 | 2 | 16 |
 | 0,70 | 37 (64 %) | 1,000 | 0 | 21 |
 
-Nous retenons 0,60 : par rapport à 0,50, cela réduit les erreurs de 7 à 2
-et envoie 16 avis sur 58 à une personne pour vérification.
+Nous retenons 0,70 : par rapport à 0,60, cela réduit les erreurs restantes
+de 2 à 0, au prix de cinq avis supplémentaires envoyés à une personne.
 
 ## 4. Jeu d'or
 
-La dernière exécution de `python src/bilan_jeu_or.py` sur 20 avis donne **8
-justes, 9 abstentions et 3 erreurs franches déclarées**. Les trois erreurs
-restent dans le jeu avec une raison dans `erreur_connue`; elles ne sont pas
-masquées en retirant les avis. Les abstentions sont comptées séparément des
-prédictions correctes.
+Après le passage du seuil d'abstention à 0,70, `pytest -q tests/test_jeu_or.py`
+ne signale plus d'erreur franche. Le bilan est de **4 avis correctement
+classés, 16 abstentions et 0 erreur franche** : les trois cas auparavant
+déclarés connus sont envoyés à une personne plutôt que classés à tort. Les
+avis restent dans le jeu d'or et leurs étiquettes n'ont pas été changées.
 
 ## 5. Outils statiques
 
