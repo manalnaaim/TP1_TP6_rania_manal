@@ -159,6 +159,17 @@ sentiment-app/
 | Membre A | Naaim Manal | [@manalnaaim](https://github.com/manalnaaim) | Cadrage cas 3 + tests + check_setup + vérification CI |
 | Membre B | Abdelali Rania | [@Rania20042004](https://github.com/Rania20042004) | Cadrage cas 1 et 2 + dépôt GitHub + setup |
 
+### Attribution des commits de Naaim Manal
+
+Naaim Manal utilise les deux comptes GitHub
+[@manalnaaim](https://github.com/manalnaaim) et
+[@manalnaaimedu-byte](https://github.com/manalnaaimedu-byte). Les commits plus
+anciens de ce dépôt, par exemple [le commit du 4 décembre 2026](https://github.com/manalnaaim/TP1_TP6_rania_manal/commit/8e6b8e8c556e0e207c3189087ccb8d11fed8644f),
+peuvent apparaître sous `manalnaaimedu-byte` ; les commits récents, dont
+[celui du 29 décembre 2026](https://github.com/manalnaaim/TP1_TP6_rania_manal/commit/a5e7b7c87c69449ecf9d1e8fb3bfe8cb4c26758c),
+apparaissent sous `manalnaaim`. Ces deux identifiants correspondent au même
+membre du binôme et ne représentent pas deux personnes différentes.
+
 ## Répartition du travail (TP1 à TP7)
 
 | Semaine | Membre A (Manal) | Membre B (Rania) |
