@@ -4,6 +4,10 @@ Application fil rouge du cours **Développement et déploiement d'applications i
 
 Ce dépôt grandit chaque semaine ; la semaine 1 met en place le cadrage et l'environnement.
 
+**Note pour l'évaluation :** les commits attribués à `manalnaaimedu-byte` et à
+`manalnaaim` correspondent au même membre du binôme, Naaim Manal. [Détails et
+exemples de commits](#attribution-des-commits-de-naaim-manal).
+
 ## Installation (3 commandes)
 
 ```bash
