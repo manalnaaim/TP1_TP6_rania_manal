@@ -1,5 +1,6 @@
-﻿"""API REST du classifier de sentiment."""
+"""API REST du classifier de sentiment."""
 import logging
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request
@@ -8,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from api.model import load_model
+from api.rag_router import router as rag_router
 from api.schemas import HealthResponse, PredictRequest, PredictResponse
 from api.v1 import router as v1_router
 
@@ -19,6 +21,14 @@ logger = logging.getLogger("sentiment_api")
 async def lifespan(app: FastAPI):
     logger.info("Démarrage de l'API...")
     app.state.classifier = load_model()
+    rag_enabled = os.getenv("RAG_ENABLED", "false").strip().lower() in {"1", "true", "yes", "on"}
+    if rag_enabled:
+        from rag.generate import RagPipeline
+
+        app.state.rag = RagPipeline()
+    else:
+        app.state.rag = None
+        logger.info("RAG désactivé (RAG_ENABLED=false)")
     yield
     logger.info("Arrêt de l'API")
 
@@ -34,6 +44,7 @@ app.add_middleware(
 )
 
 app.include_router(v1_router)
+app.include_router(rag_router)
 
 
 @app.exception_handler(HTTPException)

@@ -1,8 +1,31 @@
-# Rapport TP6 — Docker et Docker Compose
+# Compte rendu complémentaire — Docker et Docker Compose
+
+Le TP6 officiel du dépôt porte sur le packaging Python (`sentiment_app` et la
+roue). Ce document conserve les mesures du travail Docker/Compose réalisé en
+complément; l'énoncé du TP4 situe ce sujet à la semaine 8.
 
 - **Binôme :** Naaim Manal et Abdelali Rania (noms des auteurs présents dans l'historique Git)
 - **Dépôt :** `sentiment-app`
 **Date des mesures :** 4 décembre 2026 (contrôles locaux; v1 testé en contexte isolé)
+
+**Revalidation complémentaire :** le 28 décembre 2026, après l'ajout du
+démarrage conditionnel du RAG, les images Compose ont été reconstruites avec
+`RAG_ENABLED=false`. L'API sentiment et l'interface ont été saines et le test
+de réception a de nouveau réussi **9/9**. Les trois routes RAG ont répondu
+HTTP 503 comme prévu lorsque le RAG est désactivé.
+
+**Revalidation finale :** le 29 décembre 2026, après les derniers changements,
+Compose a été rebâti et le test de réception a réussi **9/9** sur les ports
+18080 (API) et 18501 (UI). Le test a été rejoué après la correction du décodage
+UTF-8 de la sortie Docker sous Windows : **9/9**, code de sortie 0. Le stack
+déjà actif a été conservé.
+
+Les tests Python ont aussi été rejoués après la correction de l'initialisation
+de l'interface TP5 et du filtrage des sources RAG : **164 passed, 3 xfailed**;
+couverture de `api/` : **100 %**.
+Les cinq tests Streamlit passent avec le RAG désactivé dans leur API de test.
+La roue a été installée hors du dépôt et l'API y a démarré sans dépendances
+RAG : `/health` a répondu 200 et les routes RAG désactivées ont répondu 503.
 
 ## Résultats
 

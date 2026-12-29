@@ -1,5 +1,5 @@
 [tool.ruff]
-exclude = [".venv", "notebooks", "kit-tp3", "kit-tp2", "kit-tp5", "kit-tp6", "tp2-semaine2-kit", "tp4-tests-qualite-kit", "tp5-interface-kit", "tp6-packaging-kit", "src", "scripts", "tests/test_cadrage.py", "tests/test_environment.py", "tests/test_git_history.py", "tests/test_model.py", "tests/test_api.py", "tests/test_integration.py", "tests/test_jeu_or.py", "tests/test_limites.py"]
+exclude = [".venv", "notebooks", "kit-tp3", "kit-tp2", "kit-tp5", "kit-tp6", "tp2-semaine2-kit", "tp4-tests-qualite-kit", "tp5-interface-kit", "tp6-packaging-kit", "Lot_TP7_etudiants/**", "src", "scripts", "tests/test_cadrage.py", "tests/test_environment.py", "tests/test_git_history.py", "tests/test_model.py", "tests/test_api.py", "tests/test_integration.py", "tests/test_jeu_or.py", "tests/test_limites.py"]
 line-length = 100
 
 [tool.ruff.lint]
@@ -27,6 +27,7 @@ dependencies = [
     "fastapi>=0.115,<0.116",
     "uvicorn>=0.30,<0.31",
     "pydantic>=2.9,<3",
+    "python-dotenv>=1.0,<2",
     "scikit-learn>=1.5,<1.6",
     "joblib>=1.4,<2",
 ]

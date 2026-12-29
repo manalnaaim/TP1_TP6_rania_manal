@@ -8,8 +8,10 @@ RUN python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 
 WORKDIR /build
-COPY requirements-api.txt .
+COPY requirements-api.txt requirements-rag.txt ./
 RUN pip install -r requirements-api.txt
+RUN pip install torch --index-url https://download.pytorch.org/whl/cpu
+RUN pip install -r requirements-rag.txt
 
 # Runtime stage: keep build tooling and source-only files out of the image.
 FROM python:3.12-slim AS runtime
@@ -25,6 +27,8 @@ WORKDIR /app
 COPY --from=builder /opt/venv /opt/venv
 COPY api ./api
 COPY sentiment_app ./sentiment_app
+COPY llm ./llm
+COPY rag ./rag
 
 USER appuser
 EXPOSE 8000

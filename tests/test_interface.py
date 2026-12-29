@@ -1,4 +1,5 @@
 ﻿"""Tests de la page Streamlit (TP5), avec l'outil de test de Streamlit (AppTest)."""
+import os
 from pathlib import Path
 
 import httpx
@@ -20,8 +21,16 @@ def api():
     from fastapi.testclient import TestClient
 
     from api.main import app
-    with TestClient(app) as c:
-        yield c
+    ancienne_config_rag = os.environ.get("RAG_ENABLED")
+    os.environ["RAG_ENABLED"] = "false"
+    try:
+        with TestClient(app) as c:
+            yield c
+    finally:
+        if ancienne_config_rag is None:
+            os.environ.pop("RAG_ENABLED", None)
+        else:
+            os.environ["RAG_ENABLED"] = ancienne_config_rag
 
 
 @pytest.fixture

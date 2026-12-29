@@ -9,11 +9,17 @@ services:
     env_file: .env
     environment:
       MODEL_PATH: /models/sentiment.joblib
+      RAG_ENABLED: ${RAG_ENABLED:-false}
+      LLM_BASE_URL: http://host.docker.internal:11434/v1
       UVICORN_LOG_LEVEL: ${UVICORN_LOG_LEVEL:-info}
+      HF_HOME: /home/appuser/.cache/huggingface
+      HF_HUB_OFFLINE: "1"
     ports:
       - "${API_PORT:-8000}:8000"
     volumes:
       - ./models:/models:ro
+      - ./data/chroma:/app/data/chroma
+      - "${HF_HUB_CACHE:-./.cache/huggingface}:/home/appuser/.cache/huggingface:ro"
     restart: unless-stopped
     networks: [backend]
     healthcheck:

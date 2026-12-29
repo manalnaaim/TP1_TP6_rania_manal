@@ -268,7 +268,11 @@ powershell -ExecutionPolicy Bypass -File scripts\e2e_spring.ps1 -Transport jdk-d
 TRANSPORT=jdk-defaut bash scripts/e2e_spring.sh                                                 # Linux
 ```
 
-Attendu : les échecs que vous avez corrigés au J5 reviennent, et `Bilan : 3 échec(s)`.
+Attendu : les vérifications réseau qui dépendent du transport échouent à
+nouveau et Uvicorn signale des requêtes invalides. Le nombre affiché dépend
+des vérifications qui échouent dans votre environnement; le relevé réalisé
+pour ce dépôt en a compté cinq. Ce scénario est volontaire : la correction
+reste `jdk-http11`.
 
 Répondez ensuite aux six questions de l'énoncé dans `RAPPORT-TP-SPRING.md`.
 

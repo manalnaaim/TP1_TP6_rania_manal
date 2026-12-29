@@ -1,4 +1,4 @@
-﻿# Environnement Python
+# Environnement Python
 .venv/
 __pycache__/
 *.pyc
@@ -18,6 +18,12 @@ data/*
 !data/sample_reviews.csv
 !data/jeu_or.csv
 !data/avis_exemple.csv
+!data/eval/
+# Documents de cours et jeu d'évaluation fournis localement
+data/corpus/
+data/eval/*.jsonl
+data/chroma/
+.cache/
 mlruns/
 mlflow.db
 
@@ -45,6 +51,13 @@ tp4-tests-qualite-kit/
 tp5-interface-kit/
 tp6-packaging-kit/
 ressources*/
+Lot_TP7_etudiants/
+pieges/TP0_notes_piegees.md
+outils_tp7.ps1
+docs/RAPPORT_TP6_TP7.tex
+scripts/t1_appel.py
+scripts/t2_json.py
+scripts/t3_similarites.py
 
 # TP4
 !data/jeu_or.csv
@@ -61,3 +74,7 @@ build/
 java/avis-service/target/
 
 paquet-tp-spring/
+
+# Journaux d'incident de la JVM
+hs_err_pid*.log
+replay_pid*.log

@@ -21,11 +21,23 @@ pytest -q                        # Mêmes vérifications sous forme de tests
 
 La démarche complète de test, étape par étape, est dans `TESTS.md`.
 
-## Lancer avec Docker Compose (TP6)
+## Lancer avec Docker Compose (complément au TP6)
 
 Le modèle reste hors des images et est monté en lecture seule depuis `models/`.
 Le dépôt utilise `models/sentiment.joblib`; le conteneur le reçoit via `MODEL_PATH`.
 `SENTIMENT_MODELE` reste accepté pour les usages historiques hors Docker.
+Le RAG est désactivé par défaut (`RAG_ENABLED=false`) afin que l'API sentiment
+et la roue fonctionnent sans dépendances ni modèle d'embedding. Pour TP7,
+installez `requirements-rag.txt` et activez `RAG_ENABLED=true` dans `.env`
+après avoir installé le modèle localement. Dans Compose, son cache Hugging Face
+est monté en lecture seule. Les documents de cours ne sont pas versionnés :
+placez dans `data/corpus/` uniquement les copies que vous êtes autorisé à
+utiliser. Le jeu d'évaluation fourni avec le cours reste local également.
+Par défaut, seuls `Chapitre4_support.md` et `TP7_prerequis.md` sont
+approuvés comme sources. Après revue de provenance et de contenu, ajoutez
+explicitement tout nouveau nom de fichier à
+`RAG_SOURCES_APPROUVEES` dans `.env`; l'ingestion refuse les fichiers non
+approuvés et la recherche les exclut même s'ils sont déjà présents dans l'index.
 Les images API et interface installent respectivement `requirements-api.txt` et
 `requirements-ui.txt`, afin de ne pas embarquer les dépendances des autres TP.
 
@@ -56,6 +68,7 @@ sentiment-app/
 ├── docker-compose.yml        # API, interface et profil MLflow
 ├── requirements-api.txt      # Dépendances d'exécution de l'API
 ├── requirements-ui.txt       # Dépendances d'exécution de l'interface
+├── requirements-rag.txt      # Dépendances optionnelles du TP7
 ├── etapes/                   # Dockerfiles intermédiaires v1 et v2
 │
 ├── sentiment_app/            # Paquet installable (TP6)
@@ -74,7 +87,11 @@ sentiment-app/
 │   ├── __init__.py
 │   ├── Dockerfile            # Image Streamlit
 │   ├── app.py                # Page web (un avis / fichier d'avis)
-│   └── client.py             # Client HTTP qui appelle l'API
+│   ├── client.py             # Client HTTP qui appelle l'API
+│   └── rag_app.py            # Interface RAG (TP7)
+│
+├── llm/                      # Client du modèle local (TP7)
+├── rag/                      # Ingestion, recherche et génération (TP7)
 │
 ├── src/                      # Modèle et scripts (TP2)
 │   ├── make_demo.py          # Génère le jeu de démonstration
@@ -84,7 +101,7 @@ sentiment-app/
 │   ├── courbe_seuil.py       # Mesure le seuil d'abstention
 │   └── bilan_jeu_or.py       # Bilan des 20 avis du jeu d'or
 │
-├── tests/                    # Tests pytest (TP1 à TP6)
+├── tests/                    # Tests pytest (TP1 à TP7)
 │   ├── test_environment.py   # Tests d'environnement (TP1)
 │   ├── test_cadrage.py       # Tests des fiches de cadrage (TP1)
 │   ├── test_git_history.py   # Tests de l'historique Git (TP1)
@@ -96,7 +113,8 @@ sentiment-app/
 │   ├── test_client.py        # Tests du client HTTP (TP5)
 │   ├── test_interface.py     # Tests de la page Streamlit (TP5)
 │   ├── test_packaging.py     # Tests du paquet (TP6)
-│   └── test_tp6_conformite.py # Tests Docker/Compose (TP6)
+│   ├── test_tp6_conformite.py # Tests Docker/Compose complémentaires
+│   └── test_rag.py           # Tests du RAG (TP7)
 │
 ├── data/                     # Jeux de données
 │   ├── .gitkeep
@@ -113,7 +131,7 @@ sentiment-app/
 ├── scripts/                  # Utilitaires
 │   ├── check_setup.py        # Diagnostic de l'environnement
 │   ├── new_cadrage.py        # Crée une nouvelle fiche de cadrage
-│   ├── smoke_test.py         # Test de réception Docker/Compose (TP6)
+│   ├── smoke_test.py         # Test de réception Docker/Compose (complément TP8)
 │   ├── setup.ps1             # Installation sous Windows
 │   └── setup.sh              # Installation sous Linux/macOS
 │
@@ -130,7 +148,8 @@ sentiment-app/
     ├── semaine4.md            # Compte rendu TP4
     ├── semaine5.md            # Compte rendu TP5
     ├── semaine6.md           # Compte rendu TP6 packaging
-    └── RAPPORT_TP6.md        # Rapport TP6 Docker/Compose
+    ├── RAPPORT_DOCKER_COMPOSE.md # Compte rendu complémentaire Docker/Compose
+    └── RAPPORT_TP7.md        # Compte rendu RAG
 ```
 
 ## Membres du binôme
@@ -140,7 +159,7 @@ sentiment-app/
 | Membre A | Naaim Manal | [@manalnaaim](https://github.com/manalnaaim) | Cadrage cas 3 + tests + check_setup + vérification CI |
 | Membre B | Abdelali Rania | [@Rania20042004](https://github.com/Rania20042004) | Cadrage cas 1 et 2 + dépôt GitHub + setup |
 
-## Répartition du travail (TP1 à TP6)
+## Répartition du travail (TP1 à TP7)
 
 | Semaine | Membre A (Manal) | Membre B (Rania) |
 |---|---|---|
@@ -150,3 +169,4 @@ sentiment-app/
 | **TP4** | Tests d'intégration (`test_integration.py`), correction des pannes (500), jeu d'or. | Tests du client, vérification des erreurs (xfail). |
 | **TP5** | Création de l'interface Streamlit (`ui/app.py`), connexion avec l'API. | Rédaction de `docs/semaine5.md`, tests des erreurs (API injoignable). |
 | **TP6** | Création du paquet (`sentiment_app/`), configuration de la roue. | Rédaction de `docs/semaine6.md`, tests du paquet. | 
+| **TP7** | Client LLM, validation JSON, embeddings et évaluation. | Ingestion, recherche, génération, API et essais d'injection. |

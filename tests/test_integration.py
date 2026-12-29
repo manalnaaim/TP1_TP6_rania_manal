@@ -119,8 +119,15 @@ def test_securite_lit_les_cles_de_l_environnement(monkeypatch):
     from api.securite import _lire_cles
 
     monkeypatch.setenv("API_KEYS", "cle-a:lecture, cle-b:ecriture")
-
     assert _lire_cles() == {"cle-a", "cle-b"}
+
+
+def test_securite_utilise_les_cles_de_developpement_sans_configuration(monkeypatch):
+    from api.securite import _lire_cles
+
+    monkeypatch.delenv("API_KEYS", raising=False)
+
+    assert _lire_cles() == {"cle-client", "cle-service-secret"}
 
 
 def test_erreur_api_v1_est_sans_details_internes(monkeypatch):

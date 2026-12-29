@@ -113,7 +113,11 @@ Le workflow `.github/workflows/ci.yml` s'exécute en Python 3.11. Il prépare
 aussi le modèle de démonstration et construit puis installe la roue dans un
 environnement séparé. Consultez le workflow pour la séquence complète.
 
-## Étape 5 bis. Vérifier le TP6 Docker/Compose
+## Étape 5 bis. Vérifier Docker/Compose (complément)
+
+Le TP6 officiel porte sur le packaging Python (`sentiment_app` et la roue).
+Docker/Compose est présenté comme un sujet ultérieur dans l'énoncé du TP4 ;
+ces vérifications sont donc un complément, pas une partie du TP6 packaging.
 
 Ces tests nécessitent Docker Desktop avec l'état **Engine running**. La
 configuration peut être vérifiée sans démarrer le moteur :
@@ -160,8 +164,8 @@ un contexte de travail assaini (599 791 octets) a été construit avec un `.env`
 factice et un marqueur `.venv` : `COPY . .` les a inclus, `/health` a répondu
 200, le build initial avec couches en cache a pris 22,00 s, et le rebuild après
 changement d'API a relancé `pip install` en 133,17 s. Ces mesures ne sont pas
-celles du contexte complet avec les fichiers locaux exclus. Le rapport
-détaillé et les résultats sont dans `docs/RAPPORT_TP6.md`.
+celles du contexte complet avec les fichiers locaux exclus. Le compte rendu
+détaillé et les résultats sont dans `docs/RAPPORT_DOCKER_COMPOSE.md`.
 
 ## Étape 6. Refaire le test de l'enseignant
 
